@@ -38,6 +38,18 @@ code-structure dotnet ./bin/Release/net8.0/Echo.Orders.Api.dll
 # Output: AssemblyInventory
 ```
 
+### `code-structure swift <directory>`
+
+Scans every Swift file under a directory (skipping `.build`, `DerivedData`, `Pods`, hidden folders and symlinked files) into a structural JSON inventory, parsed with SwiftSyntax.
+
+Requires the `swift-scanner` companion binary: `make build-swift` puts it in `bin/`.
+
+```bash
+code-structure swift . | conftest test -p policy/swift --parser json --no-fail -
+```
+
+Pass `--parser json`: Swift source can contain characters that conftest's default stdin parser (YAML) rejects.
+
 ## JSON Output Schemas
 
 ### Go: PackageInventory (single package)

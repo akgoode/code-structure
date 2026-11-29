@@ -188,5 +188,85 @@
     "rationale": "Code under internal/ is protected from external import. Code outside it becomes part of the module's public API, which constrains refactoring and creates backwards compatibility obligations.",
     "exceptions": "Standalone scripts, migration runners, or seed tools that are intentionally separate entry points (like a migrations/ or scripts/ directory with main packages). Also, SDK packages in pkg/ for projects that follow that convention.",
     "judgment": "Check whether the package is a main package (entry point) or a library. Entry points outside the standard directories are fine if they're build targets. Library code should move under internal/ unless it's intentionally exported."
+  },
+  {
+    "id": "SWIFT-FUNC-001",
+    "severity": "error",
+    "category": "functions",
+    "title": "Function too long",
+    "description": "Functions over 60 lines of code (blank and comment lines not counted) do several things at once. Extract each step into a function named for what it does. Lookup tables (a body that is only a switch of one-line cases) are exempt."
+  },
+  {
+    "id": "SWIFT-FUNC-002",
+    "severity": "error",
+    "category": "functions",
+    "title": "Function hard to follow",
+    "description": "Cognitive complexity over 25. Each if, loop, switch, catch, ternary and run of &&/|| costs 1 plus its nesting depth; a switch costs once. Flatten with guard and early return, and name the nested branches."
+  },
+  {
+    "id": "SWIFT-FUNC-003",
+    "severity": "error",
+    "category": "functions",
+    "title": "Control flow nested too deep",
+    "description": "More than 4 levels of if/for/while/switch inside each other. Invert conditions into guards or move the inner levels into a function."
+  },
+  {
+    "id": "SWIFT-FUNC-004",
+    "severity": "error",
+    "category": "functions",
+    "title": "Too many parameters",
+    "description": "More than 7 parameters. Group the parameters that travel together into a named struct. Initializers are exempt."
+  },
+  {
+    "id": "SWIFT-CASE-001",
+    "severity": "error",
+    "category": "functions",
+    "title": "Case holds inline logic",
+    "description": "A switch case over 8 lines of code, in a switch with 3 or more cases. The switch should read as a list of what each case does; move the body into a named function."
+  },
+  {
+    "id": "SWIFT-TYPE-001",
+    "severity": "error",
+    "category": "types",
+    "title": "Type has too many methods",
+    "description": "More than 40 methods across a type and all its extensions in one module. Split method clusters that work on the same slice of state into their own types."
+  },
+  {
+    "id": "SWIFT-TYPE-002",
+    "severity": "error",
+    "category": "types",
+    "title": "Type holds too much state",
+    "description": "More than 20 stored properties. Group the properties that change together into their own types. Options/Config/Settings types are exempt."
+  },
+  {
+    "id": "SWIFT-FILE-001",
+    "severity": "error",
+    "category": "files",
+    "title": "File too long",
+    "description": "More than 500 lines of code. Split the file so each one holds one concept, named for it."
+  },
+  {
+    "id": "SWIFT-FILE-002",
+    "severity": "error",
+    "category": "files",
+    "title": "Folder named after a layer",
+    "description": "Source folders named after an architectural role (Models, Views, Services, Helpers, Utils, Managers...) spread one feature across every folder. Name folders after what the code does."
+  },
+  {
+    "id": "SWIFT-FILE-003",
+    "severity": "error",
+    "category": "files",
+    "title": "Test framework in production code",
+    "description": "XCTest or Testing must not be imported outside a test target."
+  },
+  {
+    "id": "SWIFT-STATE-001",
+    "severity": "warning",
+    "category": "state",
+    "title": "Shared mutable state",
+    "description": "A file-scope var or a stored static var can be changed from anywhere, and its value depends on what ran before.",
+    "rationale": "Hidden shared state couples every reader to every writer and makes behaviour depend on call order. Tests that touch it leak into each other.",
+    "exceptions": "Development switches set once at launch, and caches whose lifetime really is the process. Mark them with // codestructure:skip-swift-state-001 and a reason.",
+    "judgment": "Find who writes it. If one owner writes and others read, move it onto that owner. If it is a cache, give it to the instance that owns the cached thing's lifetime."
   }
 ]
