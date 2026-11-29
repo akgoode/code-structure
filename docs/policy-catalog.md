@@ -93,6 +93,24 @@ Applies to `MultiPackageInventory` input (multi-package scans).
 | — | warning | Too many fields on type | Classes with more than 8 fields (Options/Config/Settings exempt). Extract field clusters. |
 | — | warning | Prefer sealed classes | Public non-abstract classes that are not sealed. Seal by default. Exception types and Options/Config/Settings classes exempt. |
 
+## Swift Policies (`policy/swift/`)
+
+Readability rules: a reader should be able to follow a function top to bottom, see a switch as a list of what each case does, and understand a type without holding hundreds of methods in their head. Test files are not size-checked. A file opts out of one rule with `// codestructure:skip-<rule id in lower case>` and a reason.
+
+| Rule ID | Severity | Title | Description |
+|---------|----------|-------|-------------|
+| SWIFT-FUNC-001 | error | Function too long | Over 60 lines of code (blank and comment lines not counted). Lookup-table switches exempt. |
+| SWIFT-FUNC-002 | error | Function hard to follow | Cognitive complexity over 25: each branch costs 1 plus its nesting depth; a switch costs once. |
+| SWIFT-FUNC-003 | error | Control flow nested too deep | More than 4 levels of if/for/while/switch. |
+| SWIFT-FUNC-004 | error | Too many parameters | More than 7 (initializers exempt). |
+| SWIFT-CASE-001 | error | Case holds inline logic | A case over 8 lines of code in a switch with 3+ cases. Move it into a named function. |
+| SWIFT-TYPE-001 | error | Type has too many methods | Over 40 methods across a type and all its extensions in one module. |
+| SWIFT-TYPE-002 | error | Type holds too much state | Over 20 stored properties (Options/Config/Settings exempt). |
+| SWIFT-FILE-001 | error | File too long | Over 500 lines of code. |
+| SWIFT-FILE-002 | error | Folder named after a layer | Models, Views, Services, Helpers, Utils, Managers… |
+| SWIFT-FILE-003 | error | Test framework in production code | XCTest or Testing imported outside a test target. |
+| SWIFT-STATE-001 | warning | Shared mutable state | File-scope `var` or stored `static var`. |
+
 ## Go App Layout Policies (`policy/go/app/`)
 
 Project-wide layout rules that validate folder structure. Run against the full project tree with `code-structure go .`.

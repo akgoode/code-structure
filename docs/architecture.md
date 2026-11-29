@@ -92,6 +92,12 @@ A standalone .NET 8.0 console application. Built separately with:
 dotnet publish tools/dotnet-scanner -c Release -o ./bin/dotnet-scanner
 ```
 
+## Swift Scanner (`internal/swiftscan/` + `tools/swift-scanner/`)
+
+Go can't parse Swift, so like .NET the scan runs in a companion binary: a SwiftPM tool built on SwiftSyntax. `internal/swiftscan` finds it (`$CODESTRUCTURE_SWIFT_SCANNER`, next to the CLI or in its `bin/`, then `PATH`), runs it and passes its JSON through.
+
+Per file it records code lines (lines holding a token, so comments and blanks don't count), types and extensions with their stored properties and methods, every function (including computed properties) with its length, parameters, cognitive complexity, nesting depth and whether it is a lookup table, every switch with the length of each case, and file-scope or static `var`s. Policies add a type's extensions together by module and name.
+
 ## Policy Engine
 
 Policies are written in Rego and evaluated by [Conftest](https://www.conftest.dev/). The scanner's JSON output becomes the `input` document for Rego rules.

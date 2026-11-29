@@ -6,3 +6,6 @@
 **/bin/Debug/
 **/bin/Release/
 **/obj/
+
+# Swift build artifacts
+tools/swift-scanner/.build/
